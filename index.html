@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimarket y Botillería El Maquina</title>
+<meta name="description" content="Minimarket y Botillería El Maquina: productos de minimarket y botillería a buen precio. Pide por PedidosYa o escríbenos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1a33;
+  --bg-2:#112544;
+  --line:#2a4068;
+  --text:#eef2f8;
+  --muted:#b9c6dc;
+  --accent:#e8d9b0;
+  --focus:#ffd479;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-head:"DM Serif Display",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1.05rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--bg);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:0}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+header.top{position:sticky;top:0;z-index:5;background:rgba(11,26,51,.55);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.12)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.top{background:rgba(11,26,51,.96)}}
+header.top .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:.8rem 0;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:.75rem;font-family:var(--font-head);font-size:1.3rem;font-weight:400;text-decoration:none;color:var(--text)}
+.logo-slot{flex:none;position:relative;width:72px;height:72px;margin:0;display:grid;place-items:center;border-radius:14px}
+.logo-slot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.logo-slot.empty{border:1px dashed var(--focus);background:rgba(11,26,51,.92);color:var(--focus);font-size:.9rem;font-weight:700}
+.logo-slot.empty::before{content:"LOGO"}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.4rem;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;padding:.2rem 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--text);border-color:var(--accent)}
+
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:var(--font-head);font-weight:400;line-height:1.15;letter-spacing:0;margin:0 0 1rem}
+h1{font-size:clamp(2.2rem,6vw,3.5rem)}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+h3{font-size:1.35rem;color:var(--accent)}
+p{margin:0 0 1rem;max-width:68ch}
+.muted{color:var(--muted)}
+.ph{background:rgba(255,212,121,.12);border-bottom:1px dashed var(--focus);padding:0 .25rem}
+
+/* Barra de horarios */
+.hoursbar{background:var(--bg-2);border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.5}
+.hoursbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem 1.5rem;padding:.65rem 0}
+.hoursbar p{margin:0;max-width:none}
+.hoursbar strong{color:var(--accent)}
+@media (max-width:700px){.hoursbar .wrap{grid-template-columns:1fr;gap:.15rem}}
+
+/* Hero */
+.hero{padding-top:3rem}
+.hero h1,.hero p.lead{text-align:center;margin-left:auto;margin-right:auto}
+.hero p.lead{font-size:1.3rem;color:var(--muted)}
+.hero h1,.hero p.lead,.actions{animation:rise .8s ease both}
+.hero p.lead{animation-delay:.1s}.actions{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.actions{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:1rem;margin:2rem 0 0}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:.8rem 1.8rem;font:inherit;font-size:1.2rem;font-weight:700;text-decoration:none;border:2px solid transparent;border-radius:12px;opacity:.9;transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease,background .25s ease}
+.btn.pedidosya{background:#F52F41;border-color:#F52F41;color:#fff}
+.btn.whatsapp{background:#25D366;border-color:#25D366;color:#0b1a33}
+.btn:hover,.btn:focus-visible{opacity:1;transform:translateY(-4px)}
+.btn.pedidosya:hover,.btn.pedidosya:focus-visible{box-shadow:0 10px 24px rgba(245,47,65,.45)}
+.btn.whatsapp:hover,.btn.whatsapp:focus-visible{box-shadow:0 10px 24px rgba(37,211,102,.40)}
+.btn:active{transform:translateY(-1px)}
+/* Destello que cruza el boton al pasar el mouse */
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after,.btn:focus-visible::after{left:140%}
+.btn-logo{flex:none;width:32px;height:32px;padding:4px;background:#fff;border-radius:50%;object-fit:contain;display:block;transition:transform .3s ease}
+.btn:hover .btn-logo{transform:scale(1.15) rotate(-6deg)}
+.btn-logo-empty{flex:none;width:32px;height:32px;border:1px dashed var(--focus);border-radius:50%;background:rgba(255,212,121,.15);color:var(--focus);font-size:.5rem;font-weight:700;display:grid;place-items:center}
+
+
+/* Instagram */
+.insta{display:flex;align-items:center;gap:.9rem;padding:.7rem 1.4rem;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.22);border-radius:12px;opacity:.92;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .25s ease,background .25s ease}
+.insta:hover,.insta:focus-within{opacity:1;transform:translateY(-4px);background:rgba(255,255,255,.14);border-color:#E56969;box-shadow:0 10px 24px rgba(229,105,105,.35)}
+.insta-icon{flex:none;width:36px;height:36px;display:block;transition:transform .3s ease}
+.insta:hover .insta-icon{transform:scale(1.15) rotate(-8deg)}
+.insta-text{margin:0;max-width:none;line-height:1.3;font-size:1rem;color:var(--text)}
+.insta-link{display:block;font-size:1.4rem;font-weight:700;text-decoration:none;color:#FFC273}
+.insta-link:hover{text-decoration:underline;text-underline-offset:4px}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .insta-link{background:linear-gradient(90deg,#FFDF9E,#FFC273,#E56969,#C1558B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+}
+@media (max-width:600px){.insta{width:100%}}
+
+/* Mapas */
+.maps{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:1.5rem}
+.map h3{margin-bottom:.2rem}
+.map p{font-size:1rem;margin-bottom:.6rem}
+.map iframe,.map .placeholder{width:100%;height:280px;border:1px solid var(--line);display:block;background:var(--bg-2)}
+.placeholder{display:grid;place-items:center;text-align:center;padding:1rem;color:var(--muted);font-size:1rem}
+
+/* Contacto */
+.contact-list{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.8rem}
+.contact-list strong{display:inline-block;min-width:7rem}
+
+/* FAQ */
+details{border-top:1px solid var(--line);padding:1rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:.8rem 0 0}
+
+footer{padding:2rem 0;font-size:.95rem;color:var(--muted)}
+footer p{max-width:none}
+
+@media (max-width:600px){
+  .logo-slot{width:56px;height:56px}
+  body{font-size:1rem}
+  .btn{width:100%;text-align:center}
+  section{padding:2.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#principal">Saltar al contenido</a>
+
+<!-- HORARIOS: reemplaza los marcadores [ ] por los horarios reales -->
+<div class="hoursbar" role="region" aria-label="Horarios de las sucursales">
+  <div class="wrap">
+    <p><strong>El Maquina 1 (ex Santa Cecilia):</strong> Lun. a Jue. 11:00 a 14:00 y 17:00 a 00:00 Vie. a Sab. cerramos a las 2:00 am.</p>
+    <p><strong>Sucursal 2:</strong> Domingo a Jueves de 11:00 am 00:00 hrs, Sábados y Domingo 11 am a 2:00 am horario continuado.</p>
+    <p><strong>Sucursal 3:</strong> Todos los días de 11:00 am a 00:00 hrs, horario continuado.</p>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <!-- LOGO DEL LOCAL: guarda tu imagen como img/logo.png (o cambia la ruta en src). Mientras no exista, se muestra un recuadro "LOGO". -->
+    <a class="brand" href="#inicio">
+      <span class="logo-slot"><img src="img/logo.png" alt="Logo de Minimarket y Botillería El Maquina" onerror="this.parentNode.classList.add('empty');this.remove()"></span>
+      <span>Minimarket y Botillería El Maquina</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <!-- TRABAJA CON NOSOTROS: reemplaza [ENLACE-TRABAJA-CON-NOSOTROS] por el enlace real (ej. https://forms.gle/xxxx) -->
+        <li><a href="https://forms.gle/a68BmkrND1n8eHhv6" target="_blank" rel="noopener">Trabaja con nosotros</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="principal">
+
+  <section id="inicio" class="hero">
+    <div class="wrap">
+
+      <h1>Minimarket y Botillería El Maquina</h1>
+      <p class="lead">Productos de minimarket y botillería a buen precio, cerca de ti.</p>
+
+      <div class="actions">
+        <!-- LOGOS DE LOS BOTONES: guarda los archivos como img/pedidosya.png e img/whatsapp.png (cuadrados, fondo transparente o blanco). Si faltan, se muestra un círculo "LOGO". -->
+        <!-- Reemplaza el enlace de PedidosYa -->
+        <a class="btn pedidosya" href="https://linktr.ee/elmaquina.talca" target="_blank" rel="noopener"><img class="btn-logo" src="img/pedidosya.png" alt="" onerror="var e=document.createElement('span');e.className='btn-logo-empty';e.textContent='LOGO';e.setAttribute('aria-hidden','true');this.replaceWith(e)">Pedir en PedidosYa</a>
+        <!-- Reemplaza el número: formato internacional sin + ni espacios, ej. 56912345678 -->
+        <a class="btn whatsapp" href="https://wa.me/+56976087931" target="_blank" rel="noopener"><img class="btn-logo" src="img/whatsapp.png" alt="" onerror="var e=document.createElement('span');e.className='btn-logo-empty';e.textContent='LOGO';e.setAttribute('aria-hidden','true');this.replaceWith(e)">Escribir por WhatsApp</a>
+        <!-- INSTAGRAM: si cambia la cuenta, edita el enlace (href) y el texto @elmaquina.talca -->
+        <div class="insta">
+          <svg class="insta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FFDF9E"/><stop offset=".35" stop-color="#FFC273"/><stop offset=".7" stop-color="#E56969"/><stop offset="1" stop-color="#C1558B"/>
+            </linearGradient></defs>
+            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#igGrad)" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="url(#igGrad)" stroke-width="2"/>
+            <circle cx="17.3" cy="6.7" r="1.2" fill="url(#igGrad)"/>
+          </svg>
+          <p class="insta-text">Síguenos en Instagram:
+            <a class="insta-link" href="https://www.instagram.com/elmaquina.talca/" target="_blank" rel="noopener">@elmaquina.talca</a>
+          </p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:3.5rem">Nuestras sucursales</h2>
+      <div class="maps">
+        <!--
+          CÓMO AÑADIR CADA MAPA: en Google Maps busca la dirección > Compartir > Insertar un mapa >
+          copia el HTML y pega solo el <iframe> en lugar del bloque "placeholder".
+          Agrega title="Mapa sucursal X" y loading="lazy" al iframe.
+        -->
+        <article class="map">
+          <h3>El Maquina 1 (ex Santa Cecilia)</h3>
+          <p>Talca. 30 oriente 5 y 1/2 Sur. 642</p>
+          <div class="placeholder" role="img" aria-label="Espacio reservado para el mapa de la sucursal 1"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1156.2302025112192!2d-71.63219676209938!3d-35.437821041190595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9665c6d27b3427ab%3A0x31a95b064d82426a!2sSUPERMERCADO%20SANTA%20CECILIA!5e1!3m2!1ses!2scl!4v1795923285372!5m2!1ses!2scl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        </article>
+        <article class="map">
+          <h3>El Máquina 2</h3>
+          <p>Talca. 2 Nte. 3184</p>
+          <div class="placeholder" role="img" aria-label="Espacio reservado para el mapa de la sucursal 2"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d806.3932534633915!2d-71.63169591363607!3d-35.43074278209167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9665c70ea46bc729%3A0xf84712f1c3a45084!2sMinimarket%20y%20Botilleria%20El%20M%C3%A1quina%202!5e1!3m2!1ses!2scl!4v1795923214843!5m2!1ses!2scl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        </article>
+        <article class="map">
+          <h3>El Maquina 3</h3>
+          <p>Cinco Sur, Catorce Ote.</p>
+          <div class="placeholder" role="img" aria-label="Espacio reservado para el mapa de la sucursal 3"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d201.5905741314354!2d-71.64635413398233!3d-35.433834217312125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses!2scl!4v1795923447049!5m2!1ses!2scl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <h2>Contacto</h2>
+      <p>Escríbenos por el medio que te acomode. Respondemos lo antes posible.</p>
+      <ul class="contact-list">
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/+56976087931" target="_blank" rel="noopener"><span class="ph">+56 9 7608 7931</span></a></li>
+        <li><strong>Correo:</strong> <a href="mailto:elmaquina.talca@gmail.com"><span class="ph">elmaquina.talca@gmail.com</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <!-- Textos de ejemplo: edítalos con tu información real -->
+      <details>
+        <summary>¿Cómo hago un pedido?</summary>
+        <p>Puedes pedir desde nuestro perfil en PedidosYa o escribirnos por WhatsApp e ir a cualquiera de nuestras sucursales.</p>
+      </details>
+      <details>
+        <summary>¿Venden alcohol a menores de edad?</summary>
+        <p>No. La venta de bebidas alcohólicas es solo para mayores de 18 años y podemos pedir tu cédula de identidad.</p>
+      </details>
+      <details>
+        <summary>¿Cuáles son los horarios de atención?</summary>
+        <p>Cada sucursal tiene su propio horario. Revísalos al inicio de esta página.</p>
+      </details>
+      <details>
+        <summary>¿Qué medios de pago aceptan?</summary>
+        <p> Aceptamos todo medio de pago, tanto en nuestras sucursales, como en PedidosYa. </p>
+      </details>
+      <details>
+        <summary>¿Hacen despacho a domicilio?</summary>
+        <p>Sí, mediante PedidosYa.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="wrap">
+      <h2>Quiénes somos</h2>
+      <p>Somos un minimarket y botillería con tres sucursales, enfocados en ofrecer productos de calidad a un buen precio.</p>
+      <p>Nuestra mayor prioridad es entregarte la mejor atención posible, con los mejores precios.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>El consumo excesivo de alcohol es dañino. Prohibida la venta a menores de 18 años.</p>
+    <p>&copy; <span id="year">2026</span> Minimarket y Botillería El Maquina. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
